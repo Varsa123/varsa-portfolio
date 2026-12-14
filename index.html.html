@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Varsa Gurjar – Full-Stack Developer</title>
+<meta name="claude:search" content="Personal portfolio website of Varsa Gurjar, a chemical engineering student at NIT Rourkela who builds full-stack web apps. Visitors read about her projects (PulseOps, SpeakAI, Interview Twin AI), skills, education and achievements, and can email her. Styled like a clean process-flow diagram with a light and dark theme.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f6;--surface:#f8fbfc;--ink:#12263a;--muted:#4f6577;--line:#c3d2db;--accent:#0b6e78;--accent-ink:#ffffff;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Newsreader",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1b26;--surface:#162636;--ink:#e6eef3;--muted:#9db1c0;--line:#2b4155;--accent:#5fd6cb;--accent-ink:#0f1b26;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0f1b26;--surface:#162636;--ink:#e6eef3;--muted:#9db1c0;--line:#2b4155;--accent:#5fd6cb;--accent-ink:#0f1b26;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.15rem;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{max-width:960px;margin:0 auto;padding:.8rem 1.25rem;display:flex;align-items:center;gap:1.25rem;font-family:var(--head);font-weight:500;font-size:.95rem}
+nav .name{font-weight:800;margin-right:auto;text-decoration:none}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+nav button{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:.25rem .6rem;cursor:pointer}
+@media (max-width:640px){nav .hide-sm{display:none}}
+main{max-width:960px;margin:0 auto;padding:0 1.25rem}
+.hero{padding:5rem 0 4rem}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(2.6rem,8vw,5.2rem);line-height:1;letter-spacing:-.03em;margin:0 0 1.25rem}
+.lead{max-width:36rem;color:var(--muted);font-size:1.3rem;margin:0 0 2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{font-family:var(--head);font-weight:700;font-size:1rem;padding:.7rem 1.2rem;border-radius:6px;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--ink)}
+.btn:hover{filter:brightness(1.1)}
+.flow{width:100%;max-width:720px;margin-top:3.5rem;color:var(--muted)}
+.flow text{font-family:var(--head);font-size:13px;fill:var(--ink)}
+.flow rect{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}
+.flow path{stroke:var(--accent);stroke-width:1.5;fill:none;stroke-dasharray:5 5}
+.flow path.go{animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion:reduce){.flow path.go{animation:none}}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font-family:var(--head);font-weight:800;font-size:2rem;letter-spacing:-.02em;margin:0 0 1.5rem}
+h3{font-family:var(--head);font-weight:700;font-size:1.4rem;margin:0}
+.about{display:grid;grid-template-columns:1fr;gap:1.5rem}
+.about p{margin:0;max-width:40rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-top:1.5rem}
+.fact{border-left:3px solid var(--accent);padding:.2rem 0 .2rem 1rem}
+.fact b{display:block;font-family:var(--head);font-size:1.5rem}
+.fact span{color:var(--muted);font-size:1rem}
+.proj{display:grid;grid-template-columns:7rem 1fr;gap:1.5rem;padding:2rem 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.when{font-family:var(--head);color:var(--muted);font-weight:500;font-size:.95rem;padding-top:.35rem}
+.proj ul{margin:.8rem 0;padding-left:1.2rem}
+.proj li{margin:.4rem 0}
+.sub{color:var(--muted);margin:.25rem 0 0;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0;list-style:none}
+.chips li{margin:0;font-family:var(--head);font-size:.82rem;font-weight:500;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.15rem .7rem}
+.proj a.link{font-family:var(--head);font-weight:700;font-size:.95rem;display:inline-block;margin-top:.9rem;color:var(--accent)}
+@media (max-width:640px){.proj{grid-template-columns:1fr;gap:.25rem}}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem 2rem}
+.skills h3{font-size:1.05rem;color:var(--muted);margin-bottom:.4rem}
+.skills p{margin:0}
+.rows>div{display:grid;grid-template-columns:7rem 1fr;gap:1.5rem;padding:1rem 0;border-top:1px solid var(--line)}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows p{margin:.2rem 0 0}
+@media (max-width:640px){.rows>div{grid-template-columns:1fr;gap:.2rem}}
+.contact p{max-width:34rem}
+.big{font-family:var(--head);font-weight:800;font-size:clamp(1.3rem,4.5vw,2.2rem);word-break:break-word}
+footer{max-width:960px;margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);font-size:1rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main">
+  <a class="name" href="#top">Varsa Gurjar</a>
+  <a class="hide-sm" href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a class="hide-sm" href="#skills">Skills</a>
+  <a class="hide-sm" href="#more">Education</a>
+  <a href="#contact">Contact</a>
+  <button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+</nav>
+</header>
+<main id="top">
+<div class="hero">
+  <h1>I build web apps that take data in and send answers out.</h1>
+  <p class="lead">I’m Varsa, a chemical engineering student at NIT Rourkela with a Computer Science minor. I build full-stack products with React, Node.js, Python and the Gemini API.</p>
+  <div class="btns">
+    <a class="btn primary" href="#projects">See my projects</a>
+    <a class="btn ghost" href="https://github.com/Varsa123" target="_blank" rel="noopener">GitHub profile</a>
+    <a class="btn ghost" href="mailto:gurjarvarsa21@gmail.com">Email me</a>
+  </div>
+  <svg class="flow" viewBox="0 0 720 90" role="img" aria-label="Process flow: Idea to API to Interface to Live">
+    <rect x="2" y="25" width="120" height="40" rx="6"/><text x="62" y="50" text-anchor="middle">Idea</text>
+    <path class="go" d="M122 45H250"/>
+    <rect x="250" y="25" width="120" height="40" rx="6"/><text x="310" y="50" text-anchor="middle">API</text>
+    <path class="go" d="M370 45H500"/>
+    <rect x="500" y="25" width="120" height="40" rx="6"/><text x="560" y="50" text-anchor="middle">Interface</text>
+    <path class="go" d="M620 45H700"/>
+    <circle cx="708" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="1.5" style="stroke:var(--accent)"/>
+  </svg>
+</div>
+
+<section id="about">
+  <h2>About</h2>
+  <div class="about">
+    <p>Chemical engineering taught me to think in systems: inputs, flows, controls and what happens when something fails. I bring the same thinking to software, building backends that stay secure and tested, and interfaces that make results easy to read.</p>
+    <p>My recent work covers API monitoring, AI speech feedback and AI interview prep. I also practise data structures and algorithms regularly and play Kho-Kho at the regional level.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>8.15</b><span>CGPA, B.Tech at NIT Rourkela</span></div>
+    <div class="fact"><b>250+</b><span>LeetCode problems solved</span></div>
+    <div class="fact"><b>3</b><span>full-stack projects shipped</span></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+
+  <article class="proj">
+    <div class="when">Dec 2026</div>
+    <div>
+      <h3>PulseOps</h3>
+      <p class="sub">API monitoring and incident management platform</p>
+      <ul>
+        <li>Full-stack platform to register monitors, run scheduled health checks, track response times and manage incidents.</li>
+        <li>Secure REST APIs with JWT authentication, user-scoped access, and SSRF protection using URL validation, DNS resolution checks and restricted IP blocking.</li>
+        <li>Dashboards for uptime, response times and incidents, backed by 43 automated tests (Vitest, Supertest) running in GitHub Actions CI.</li>
+      </ul>
+      <ul class="chips"><li>Node.js</li><li>Express.js</li><li>TypeScript</li><li>React</li><li>MongoDB</li><li>JWT</li><li>Vitest</li><li>GitHub Actions</li></ul>
+      <a class="link" href="https://github.com/Varsa123" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="when">Jul 2026</div>
+    <div>
+      <h3>SpeakAI</h3>
+      <p class="sub">AI speaking practice with personalised feedback</p>
+      <ul>
+        <li>Speaking platform that uses Gemini to evaluate speech and return feedback through REST APIs.</li>
+        <li>JWT authentication and MongoDB session management supporting 100+ practice sessions, with backend workflows tuned for faster evaluation.</li>
+        <li>Responsive dashboard that tracks AI scores, speaking progress and practice history with interactive charts.</li>
+      </ul>
+      <ul class="chips"><li>React.js</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>Tailwind CSS</li><li>JWT</li><li>Gemini AI</li></ul>
+      <a class="link" href="https://github.com/Varsa123" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="when">May 2026</div>
+    <div>
+      <h3>Interview Twin AI</h3>
+      <p class="sub">AI-powered interview preparation</p>
+      <ul>
+        <li>Reads resume content from uploaded PDFs and generates personalised interview questions with the Gemini API.</li>
+        <li>FastAPI endpoints for resume processing and answer evaluation, returning scores, strengths, weaknesses and suggestions.</li>
+        <li>React frontend connected over REST, with API keys kept in environment variables.</li>
+      </ul>
+      <ul class="chips"><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>Gemini API</li></ul>
+      <a class="link" href="https://github.com/Varsa123" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+  </article>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>Languages</h3><p>C++, Python, JavaScript, TypeScript, SQL, HTML/CSS</p></div>
+    <div><h3>Frameworks and libraries</h3><p>React.js, Node.js, Express.js, FastAPI, NumPy, Pandas, Axios</p></div>
+    <div><h3>Databases</h3><p>MongoDB, MySQL, Mongoose</p></div>
+    <div><h3>Backend and testing</h3><p>REST APIs, JWT authentication, Vitest, Supertest, GitHub Actions CI</p></div>
+    <div><h3>Data and visualisation</h3><p>Power BI, Tableau, Excel</p></div>
+    <div><h3>AI and tools</h3><p>Google Gemini API, Git, GitHub, VS Code, Vercel, Render, Jupyter, MATLAB</p></div>
+  </div>
+</section>
+
+<section id="more">
+  <h2>Education</h2>
+  <div class="rows">
+    <div><div class="when">2024 – now</div><div><h3>National Institute of Technology, Rourkela</h3><p>B.Tech in Chemical Engineering, Minor in Computer Science. CGPA 8.15.</p><p class="sub">Coursework: Data Structures and Algorithms, Data Analysis and Visualization, Databases, Operating Systems, Object-Oriented Programming, Data Communication.</p></div></div>
+    <div><div class="when">2023 – 2024</div><div><h3>Lord Krishna Academy, Sikar</h3><p>RBSE Class 12 (PCM), 90.40%.</p></div></div>
+    <div><div class="when">2021 – 2022</div><div><h3>Jawahar Navodaya Vidyalaya, Sikar</h3><p>CBSE Class 10, 93%.</p></div></div>
+  </div>
+</section>
+
+<section id="achievements">
+  <h2>Achievements</h2>
+  <div class="rows">
+    <div><div class="when">2026</div><div><h3>Best Female Kho-Kho Player</h3><p>Named best among 165 female players at the All India Inter-NIT Sports Meet 2026. Regional player for Rajasthan.</p></div></div>
+    <div><div class="when">Jun 2026 – now</div><div><h3>Competitive programming</h3><p>250+ problems solved on LeetCode across major DSA and SQL topics.</p></div></div>
+    <div><div class="when">Dec 2025</div><div><h3>Deloitte Data Analytics Job Simulation</h3><p>Completed the virtual job simulation on Forage, working with data analysis and forensic technology.</p></div></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  <p>I’m open to internships and projects. The fastest way to reach me is email.</p>
+  <p class="big"><a href="mailto:gurjarvarsa21@gmail.com">gurjarvarsa21@gmail.com</a></p>
+  <div class="btns" style="margin-top:1.25rem">
+    <a class="btn primary" href="mailto:gurjarvarsa21@gmail.com">Send an email</a>
+    <a class="btn ghost" href="https://github.com/Varsa123" target="_blank" rel="noopener">github.com/Varsa123</a>
+  </div>
+</section>
+</main>
+<footer>© 2026 Varsa Gurjar. Sikar, Rajasthan, India.</footer>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme');
+  try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var next=dark?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
